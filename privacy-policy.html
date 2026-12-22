@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
+      color-scheme: light dark;
       --bg: #ffffff;
       --subtle: #f8f8f7;
       --ink: #111827;
@@ -194,7 +195,7 @@
       }
     }
 
-    /* Desktop TOC (Plain Editorial) */
+    /* Desktop TOC (Plain Editorial, Hidden Scrollbar) */
     .toc-desktop {
       display: none;
     }
@@ -204,13 +205,19 @@
         display: block;
         position: sticky;
         top: 84px;
-        max-height: calc(100vh - 108px);
+        max-height: calc(100vh - 104px);
         overflow-y: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .toc-desktop::-webkit-scrollbar {
+        display: none;
       }
     }
 
     .toc-label {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
@@ -227,13 +234,13 @@
 
     .toc-list a {
       display: block;
-      padding: 6px 0 6px 14px;
+      padding: 4.5px 0 4.5px 14px;
       margin-left: -1px;
       border-left: 2px solid transparent;
       text-decoration: none;
       color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.4;
+      font-size: 13px;
+      line-height: 1.38;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -282,6 +289,7 @@
       padding: 5px 0;
       border-left: 0;
       margin-left: 0;
+      font-size: 13.5px;
     }
 
     @media (min-width: 900px) {
